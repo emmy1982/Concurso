@@ -198,6 +198,27 @@ body {
 }
 
 /* ══════════════════════════════
+   PANTALLA: VIDEO EXPLICATIVO
+══════════════════════════════ */
+.video-explanatory-container h2{
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #7c3aed;
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 rgba(200,100,255,0.2);
+    line-height: 1;
+}
+.video-explanatory-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════
    PANTALLA: QUIZ
 ══════════════════════════════ */
 #screen-quiz { display: none; animation: slideIn 0.4s ease both; }
@@ -705,7 +726,7 @@ body {
 
   <!-- HEADER siempre visible -->
   <header class="site-header">
-    <div class="site-logo">🌟 SuperQuiz</div>
+    <div class="site-logo">🌟 SuperConcurso</div>
     <div class="site-tagline">¡El concurso más divertido del colegio!</div>
   </header>
 
@@ -738,6 +759,16 @@ body {
     </div>
     <div class="options-list" id="options-list"></div>
     <div class="feedback-bubble" id="feedback-bubble"></div>
+  </div>
+
+  <!-- ══ PANTALLA VIDEO EXPLICATIVO ══ -->
+  <div id="screen-video-explanatory">
+    <div class="video-explanatory-container">
+      <div class="video-explanatory-content">
+        <h2>¿Cómo se juega?</h2>
+        <video src="./assets/SuperQuiz_Escolar.mp4" controls width="100%"></video>
+      </div>
+    </div>
   </div>
 
   <!-- ══ PANTALLA RESULTADO ══ -->
@@ -1057,6 +1088,10 @@ function startCourse(course) {
   document.getElementById('quiz-badge').style.background = course.color;
   document.documentElement.style.setProperty('--badge-color', course.color);
 
+  // Ocultar el video explicativo cuando se inicia un curso
+  const videoScreen = document.getElementById('screen-video-explanatory');
+  if (videoScreen) videoScreen.style.display = 'none';
+
   show('screen-quiz');
   renderQ();
 }
@@ -1218,6 +1253,10 @@ function launchConfetti() {
 function goHome() {
   show('screen-home');
   activeCourse = null;
+
+  // Volver a mostrar el video explicativo al regresar al inicio
+  const videoScreen = document.getElementById('screen-video-explanatory');
+  if (videoScreen) videoScreen.style.display = 'block';
 }
 
 function retryQuiz() {
