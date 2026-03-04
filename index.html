@@ -9,7 +9,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #dae2fccb;
+  --bg: #fef6ff;
   --pink:   #ffb3c6;
   --peach:  #ffd6a5;
   --yellow: #fdffb6;
@@ -641,11 +641,52 @@ body {
   to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
 }
 
+/* ── IMAGEN VISUAL INFANTIL ── */
+.q-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px auto 4px;
+  animation: visualPop 0.5s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.q-visual-emoji {
+  font-size: 6rem;
+  line-height: 1;
+  filter: drop-shadow(0 6px 18px rgba(180,100,255,0.25));
+  animation: floatEmoji 2.5s ease-in-out infinite;
+  display: block;
+}
+
+.q-visual-ring {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0fa, #e8f4ff);
+  border: 4px dashed #d4aaff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(180,100,255,0.15);
+}
+
+@keyframes visualPop {
+  from { opacity:0; transform: scale(0.5) rotate(-10deg); }
+  to   { opacity:1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes floatEmoji {
+  0%,100% { transform: translateY(0) rotate(-4deg) scale(1); }
+  50%      { transform: translateY(-10px) rotate(4deg) scale(1.06); }
+}
+
 /* Responsive */
 @media (max-width: 500px) {
   .courses-grid { grid-template-columns: repeat(2, 1fr); }
   .action-buttons { flex-direction: column; }
   .q-text { font-size: 1.05rem; }
+  .q-visual-ring { width: 110px; height: 110px; }
+  .q-visual-emoji { font-size: 5rem; }
 }
 </style>
 </head>
@@ -664,7 +705,7 @@ body {
 
   <!-- HEADER siempre visible -->
   <header class="site-header">
-    <div class="site-logo">🌟 SuperConcurso</div>
+    <div class="site-logo">🌟 SuperQuiz</div>
     <div class="site-tagline">¡El concurso más divertido del colegio!</div>
   </header>
 
@@ -689,6 +730,11 @@ body {
       <div class="q-num-badge" id="q-num-badge">Pregunta 1</div>
       <div class="q-category-tag" id="q-cat"></div>
       <div class="q-text" id="q-text"></div>
+      <div class="q-visual" id="q-visual" style="display:none">
+        <div class="q-visual-ring">
+          <span class="q-visual-emoji" id="q-visual-emoji"></span>
+        </div>
+      </div>
     </div>
     <div class="options-list" id="options-list"></div>
     <div class="feedback-bubble" id="feedback-bubble"></div>
@@ -789,26 +835,26 @@ const courses = [
 const allQuestions = {
 
   infantil: [
-    { cat:'🎨 Colores', q:'¿De qué color es el sol?', opts:['Azul','Amarillo','Verde'], ans:1 },
-    { cat:'🐾 Animales', q:'¿Qué animal dice "miau"?', opts:['Perro','Vaca','Gato'], ans:2 },
-    { cat:'🔢 Números', q:'¿Cuántas patas tiene un perro?', opts:['2','4','6'], ans:1 },
-    { cat:'🍎 Frutas', q:'¿De qué color es un plátano?', opts:['Rojo','Amarillo','Azul'], ans:1 },
-    { cat:'🐾 Animales', q:'¿Cuántas patas tiene un pájaro?', opts:['4','6','2'], ans:2 },
-    { cat:'🎨 Colores', q:'¿De qué color es la hierba?', opts:['Verde','Rosa','Naranja'], ans:0 },
-    { cat:'🌤️ Naturaleza', q:'¿Qué sale por las noches en el cielo?', opts:['El sol','La luna','Las nubes'], ans:1 },
-    { cat:'🔢 Números', q:'¿Cuántas orejas tienes tú?', opts:['1','2','3'], ans:1 },
-    { cat:'🍎 Frutas', q:'¿Cuál de estas es una fruta?', opts:['Zanahoria','Manzana','Patata'], ans:1 },
-    { cat:'🐾 Animales', q:'¿Dónde viven los peces?', opts:['En el árbol','En el agua','En el cielo'], ans:1 },
-    { cat:'🎨 Colores', q:'¿De qué color es el cielo limpio?', opts:['Rojo','Verde','Azul'], ans:2 },
-    { cat:'🔢 Números', q:'¿Cuántos dedos tiene una mano?', opts:['4','5','6'], ans:1 },
-    { cat:'🌤️ Naturaleza', q:'¿Cuándo sale el sol?', opts:['De noche','De día','Nunca'], ans:1 },
-    { cat:'🐾 Animales', q:'¿Qué animal vive en la granja y da leche?', opts:['León','Vaca','Tiburón'], ans:1 },
-    { cat:'🍎 Frutas', q:'¿De qué color es una naranja?', opts:['Naranja','Morado','Azul'], ans:0 },
-    { cat:'🔢 Números', q:'¿Cuántas ruedas tiene un coche?', opts:['2','3','4'], ans:2 },
-    { cat:'🎨 Colores', q:'¿De qué color es la nieve?', opts:['Negro','Blanco','Marrón'], ans:1 },
-    { cat:'🐾 Animales', q:'¿Qué hace el perro cuando está contento?', opts:['Mueve la cola','Duerme','Llora'], ans:0 },
-    { cat:'🌤️ Naturaleza', q:'¿Qué cae del cielo cuando llueve?', opts:['Arena','Piedras','Agua'], ans:2 },
-    { cat:'🔢 Números', q:'¿Cuántos ojos tienes?', opts:['1','2','3'], ans:1 }
+    { cat:'🎨 Colores',    q:'¿De qué color es el sol?',                    opts:['Azul','Amarillo','Verde'], ans:1, img:'☀️' },
+    { cat:'🐾 Animales',   q:'¿Qué animal dice "miau"?',                    opts:['Perro','Vaca','Gato'],    ans:2, img:'🐱' },
+    { cat:'🔢 Números',    q:'¿Cuántas patas tiene un perro?',              opts:['2','4','6'],              ans:1, img:'🐶' },
+    { cat:'🍎 Frutas',     q:'¿De qué color es un plátano?',                opts:['Rojo','Amarillo','Azul'], ans:1, img:'🍌' },
+    { cat:'🐾 Animales',   q:'¿Cuántas patas tiene un pájaro?',             opts:['4','6','2'],              ans:2, img:'🐦' },
+    { cat:'🎨 Colores',    q:'¿De qué color es la hierba?',                 opts:['Verde','Rosa','Naranja'], ans:0, img:'🌿' },
+    { cat:'🌤️ Naturaleza', q:'¿Qué sale por las noches en el cielo?',       opts:['El sol','La luna','Las nubes'], ans:1, img:'🌙' },
+    { cat:'🔢 Números',    q:'¿Cuántas orejas tienes tú?',                  opts:['1','2','3'],              ans:1, img:'👂' },
+    { cat:'🍎 Frutas',     q:'¿Cuál de estas es una fruta?',                opts:['Zanahoria','Manzana','Patata'], ans:1, img:'🍎' },
+    { cat:'🐾 Animales',   q:'¿Dónde viven los peces?',                     opts:['En el árbol','En el agua','En el cielo'], ans:1, img:'🐟' },
+    { cat:'🎨 Colores',    q:'¿De qué color es el cielo limpio?',           opts:['Rojo','Verde','Azul'],    ans:2, img:'🌈' },
+    { cat:'🔢 Números',    q:'¿Cuántos dedos tiene una mano?',              opts:['4','5','6'],              ans:1, img:'✋' },
+    { cat:'🌤️ Naturaleza', q:'¿Cuándo sale el sol?',                        opts:['De noche','De día','Nunca'], ans:1, img:'🌅' },
+    { cat:'🐾 Animales',   q:'¿Qué animal vive en la granja y da leche?',   opts:['León','Vaca','Tiburón'],  ans:1, img:'🐄' },
+    { cat:'🍎 Frutas',     q:'¿De qué color es una naranja?',               opts:['Naranja','Morado','Azul'],ans:0, img:'🍊' },
+    { cat:'🔢 Números',    q:'¿Cuántas ruedas tiene un coche?',             opts:['2','3','4'],              ans:2, img:'🚗' },
+    { cat:'🎨 Colores',    q:'¿De qué color es la nieve?',                  opts:['Negro','Blanco','Marrón'],ans:1, img:'❄️' },
+    { cat:'🐾 Animales',   q:'¿Qué hace el perro cuando está contento?',    opts:['Mueve la cola','Duerme','Llora'], ans:0, img:'🐕' },
+    { cat:'🌤️ Naturaleza', q:'¿Qué cae del cielo cuando llueve?',           opts:['Arena','Piedras','Agua'], ans:2, img:'🌧️' },
+    { cat:'🔢 Números',    q:'¿Cuántos ojos tienes?',                       opts:['1','2','3'],              ans:1, img:'👀' }
   ],
 
   '1primaria': [
@@ -1026,6 +1072,23 @@ function renderQ() {
   document.getElementById('q-text').textContent = q.q;
   document.getElementById('progress-fill').style.width = ((currentQ / 20) * 100) + '%';
   document.getElementById('live-score').textContent = score;
+
+  // Imagen visual solo para infantil
+  const visualWrap = document.getElementById('q-visual');
+  const visualEmoji = document.getElementById('q-visual-emoji');
+  if (activeCourse.id === 'infantil' && q.img) {
+    visualEmoji.textContent = q.img;
+    visualWrap.style.display = 'flex';
+    // Reiniciar animación
+    visualEmoji.style.animation = 'none';
+    void visualEmoji.offsetWidth;
+    visualEmoji.style.animation = '';
+    visualWrap.style.animation = 'none';
+    void visualWrap.offsetWidth;
+    visualWrap.style.animation = '';
+  } else {
+    visualWrap.style.display = 'none';
+  }
 
   const fb = document.getElementById('feedback-bubble');
   fb.className = 'feedback-bubble';
