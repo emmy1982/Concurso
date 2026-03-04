@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 SuperQuiz Escolar</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #dae2fccb;
+  --pink:   #ffb3c6;
+  --peach:  #ffd6a5;
+  --yellow: #fdffb6;
+  --mint:   #caffbf;
+  --sky:    #a0c4ff;
+  --lilac:  #d4aaff;
+  --coral:  #ffadad;
+  --teal:   #b9fbc0;
+  --text:   #3d2c5e;
+  --white:  #ffffff;
+  --shadow: rgba(100,60,160,0.12);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── FONDO ANIMADO CON FIGURAS ── */
+.bg-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: floatShape 8s ease-in-out infinite;
+}
+
+.shape:nth-child(1)  { width:120px; height:120px; background:var(--pink);   top:5%;   left:3%;   animation-delay:0s;    animation-duration:9s; }
+.shape:nth-child(2)  { width:80px;  height:80px;  background:var(--mint);   top:15%;  right:5%;  animation-delay:1.5s;  animation-duration:7s; }
+.shape:nth-child(3)  { width:60px;  height:60px;  background:var(--peach);  top:45%;  left:1%;   animation-delay:3s;    animation-duration:11s;}
+.shape:nth-child(4)  { width:100px; height:100px; background:var(--sky);    bottom:10%; right:3%; animation-delay:2s;   animation-duration:8s; }
+.shape:nth-child(5)  { width:70px;  height:70px;  background:var(--lilac);  bottom:25%; left:5%;  animation-delay:4s;   animation-duration:9s; }
+.shape:nth-child(6)  { width:50px;  height:50px;  background:var(--yellow); top:70%;  right:8%;  animation-delay:0.5s;  animation-duration:6s; }
+.shape:nth-child(7)  { width:90px;  height:90px;  background:var(--coral);  top:30%;  right:2%;  animation-delay:5s;    animation-duration:10s;}
+.shape:nth-child(8)  { width:55px;  height:55px;  background:var(--teal);   top:60%;  left:8%;   animation-delay:2.5s;  animation-duration:8s; }
+
+@keyframes floatShape {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  33%      { transform: translateY(-20px) rotate(8deg); }
+  66%      { transform: translateY(10px) rotate(-5deg); }
+}
+
+/* ── ESTRELLAS DECORATIVAS ── */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star-dec {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.2;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.15; transform: scale(1); }
+  50%      { opacity: 0.4;  transform: scale(1.3); }
+}
+
+/* ── CONTENEDOR PRINCIPAL ── */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HEADER ── */
+.site-header {
+  text-align: center;
+  padding: 30px 0 10px;
+}
+
+.site-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: #7c3aed;
+  text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 rgba(200,100,255,0.2);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.site-tagline {
+  font-size: 1rem;
+  color: #9d72d4;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════════
+   PANTALLA: SELECCIÓN DE CURSO
+══════════════════════════════ */
+#screen-home {
+  animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.8rem;
+  color: #7c3aed;
+  margin: 28px 0 20px;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.course-card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  border: 3px solid transparent;
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--card-color, #ffb3c6);
+}
+
+.course-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 35px var(--shadow);
+  border-color: var(--card-color, #ffb3c6);
+}
+
+.course-card:active { transform: scale(0.97); }
+
+.course-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 10px;
+  animation: wobble 3s ease-in-out infinite;
+}
+
+.course-card:nth-child(2) .course-emoji { animation-delay: 0.3s; }
+.course-card:nth-child(3) .course-emoji { animation-delay: 0.6s; }
+.course-card:nth-child(4) .course-emoji { animation-delay: 0.9s; }
+.course-card:nth-child(5) .course-emoji { animation-delay: 1.2s; }
+.course-card:nth-child(6) .course-emoji { animation-delay: 1.5s; }
+.course-card:nth-child(7) .course-emoji { animation-delay: 1.8s; }
+
+@keyframes wobble {
+  0%,100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+.course-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.course-desc {
+  font-size: 0.75rem;
+  color: #9d72d4;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════
+   PANTALLA: QUIZ
+══════════════════════════════ */
+#screen-quiz { display: none; animation: slideIn 0.4s ease both; }
+
+.quiz-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  background: white;
+  border: 2px solid #e0ceff;
+  color: #7c3aed;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-back:hover { background: #f3eaff; }
+
+.quiz-course-badge {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: var(--badge-color, #ffb3c6);
+  color: #3d2c5e;
+}
+
+.quiz-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #9d72d4;
+}
+
+.score-pill {
+  background: white;
+  border: 2px solid #caffbf;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.85rem;
+  color: #2d9c5a;
+  font-weight: 800;
+}
+
+.progress-track {
+  height: 14px;
+  background: #ede9ff;
+  border-radius: 99px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border: 2px solid #d4aaff;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a0c4ff, #d4aaff, #ffb3c6);
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '⭐';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+}
+
+/* Tarjeta de pregunta */
+.question-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 24px var(--shadow);
+  margin-bottom: 16px;
+  border: 3px solid #ede9ff;
+  position: relative;
+}
+
+.q-num-badge {
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  background: var(--badge-color, #ffb3c6);
+  color: #3d2c5e;
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.9rem;
+  padding: 4px 16px;
+  border-radius: 20px;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.q-category-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #9d72d4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  margin-top: 8px;
+}
+
+.q-text {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Opciones */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.opt-btn {
+  background: white;
+  border: 3px solid #e8dcff;
+  border-radius: 18px;
+  padding: 14px 20px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+.opt-btn:hover:not(:disabled) {
+  transform: translateX(6px) scale(1.01);
+  border-color: #b49dff;
+  background: #f8f4ff;
+  box-shadow: 0 6px 16px var(--shadow);
+}
+
+.opt-letter {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ede9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  color: #7c3aed;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.opt-btn:hover:not(:disabled) .opt-letter {
+  background: #b49dff;
+  color: white;
+}
+
+.opt-btn.correct {
+  border-color: #4ade80;
+  background: #f0fff5;
+  animation: bounceIn 0.35s ease;
+}
+
+.opt-btn.correct .opt-letter {
+  background: #4ade80;
+  color: white;
+}
+
+.opt-btn.wrong {
+  border-color: #f87171;
+  background: #fff5f5;
+  animation: shake 0.35s ease;
+}
+
+.opt-btn.wrong .opt-letter {
+  background: #f87171;
+  color: white;
+}
+
+.opt-btn:disabled { cursor: default; transform: none !important; }
+
+@keyframes bounceIn {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+/* Feedback */
+.feedback-bubble {
+  text-align: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  padding: 12px 20px;
+  border-radius: 20px;
+  margin-top: 6px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.feedback-bubble.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.feedback-bubble.ok {
+  background: #d4ffdf;
+  color: #1a7a3a;
+  border: 2px solid #4ade80;
+}
+
+.feedback-bubble.ko {
+  background: #ffe4e4;
+  color: #9a2020;
+  border: 2px solid #f87171;
+}
+
+/* ══════════════════════════════
+   PANTALLA: RESULTADOS
+══════════════════════════════ */
+#screen-result { display: none; animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both; }
+
+.result-hero {
+  text-align: center;
+  background: white;
+  border-radius: 28px;
+  padding: 36px 24px 28px;
+  box-shadow: 0 10px 30px var(--shadow);
+  border: 3px solid #ede9ff;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, #ffb3c6, #d4aaff, #a0c4ff, #caffbf, #fdffb6);
+}
+
+.trophy-icon {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 10px;
+  animation: trophyBounce 1s ease infinite alternate;
+}
+
+@keyframes trophyBounce {
+  from { transform: translateY(0) rotate(-5deg); }
+  to   { transform: translateY(-10px) rotate(5deg); }
+}
+
+.result-score-big {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(4rem, 15vw, 7rem);
+  color: #7c3aed;
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--lilac);
+}
+
+.result-of { font-size: 1.2rem; color: #9d72d4; font-weight: 800; margin-bottom: 8px; }
+
+.result-msg {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  margin-top: 6px;
+}
+
+.stars-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 1.8rem;
+}
+
+.stat-pills {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.stat-pill {
+  background: #f3eaff;
+  border: 2px solid #d4aaff;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #7c3aed;
+}
+
+.stat-pill.green { background: #e4ffed; border-color: #4ade80; color: #1a7a3a; }
+.stat-pill.red   { background: #ffe4e4; border-color: #f87171; color: #9a2020; }
+
+/* Revisión */
+.review-section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  color: #7c3aed;
+  margin: 24px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.review-card {
+  background: white;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  box-shadow: 0 3px 12px var(--shadow);
+  border: 2px solid #f0eaff;
+}
+
+.review-card.ok { border-left: 4px solid #4ade80; }
+.review-card.ko { border-left: 4px solid #f87171; }
+
+.review-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  color: #b49dff;
+  line-height: 1.5;
+}
+
+.review-body { font-size: 0.88rem; line-height: 1.5; }
+
+.review-q-text { font-weight: 800; color: var(--text); margin-bottom: 4px; }
+
+.review-your {
+  font-size: 0.8rem;
+  color: #9d72d4;
+}
+
+.review-your span { font-weight: 800; }
+
+.review-correct {
+  font-size: 0.8rem;
+  color: #1a7a3a;
+  font-weight: 700;
+}
+
+.review-icon { font-size: 1.3rem; line-height: 1.6; }
+
+/* Botones de acción */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.btn-action {
+  flex: 1;
+  border: none;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  padding: 16px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.btn-action:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--shadow); }
+.btn-action:active { transform: scale(0.97); }
+
+.btn-retry  { background: var(--lilac); color: #3d2c5e; }
+.btn-home   { background: var(--mint);  color: #1a5e35; }
+
+/* ── ANIMATIONS ── */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── CONFETTI particles ── */
+.confetti-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  top: -20px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .courses-grid { grid-template-columns: repeat(2, 1fr); }
+  .action-buttons { flex-direction: column; }
+  .q-text { font-size: 1.05rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Fondo decorativo -->
+<div class="bg-shapes">
+  <div class="shape"></div><div class="shape"></div><div class="shape"></div>
+  <div class="shape"></div><div class="shape"></div><div class="shape"></div>
+  <div class="shape"></div><div class="shape"></div>
+</div>
+<div class="stars-bg" id="stars-bg"></div>
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<div class="container">
+
+  <!-- HEADER siempre visible -->
+  <header class="site-header">
+    <div class="site-logo">🌟 SuperConcurso</div>
+    <div class="site-tagline">¡El concurso más divertido del colegio!</div>
+  </header>
+
+  <!-- ══ PANTALLA HOME ══ -->
+  <div id="screen-home">
+    <div class="section-title">¿En qué curso estás? 👇</div>
+    <div class="courses-grid" id="courses-grid"></div>
+  </div>
+
+  <!-- ══ PANTALLA QUIZ ══ -->
+  <div id="screen-quiz">
+    <div class="quiz-top-bar">
+      <button class="btn-back" onclick="goHome()">← Inicio</button>
+      <div class="quiz-course-badge" id="quiz-badge"></div>
+      <div class="score-pill">⭐ <span id="live-score">0</span> aciertos</div>
+    </div>
+    <div class="quiz-progress-row">
+      <span>Pregunta <b id="q-current">1</b> de 20</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="question-card">
+      <div class="q-num-badge" id="q-num-badge">Pregunta 1</div>
+      <div class="q-category-tag" id="q-cat"></div>
+      <div class="q-text" id="q-text"></div>
+    </div>
+    <div class="options-list" id="options-list"></div>
+    <div class="feedback-bubble" id="feedback-bubble"></div>
+  </div>
+
+  <!-- ══ PANTALLA RESULTADO ══ -->
+  <div id="screen-result">
+    <div class="result-hero">
+      <span class="trophy-icon" id="trophy-icon">🏆</span>
+      <div class="result-score-big" id="result-score"></div>
+      <div class="result-of">de 20 preguntas correctas</div>
+      <div class="stars-row" id="stars-row"></div>
+      <div class="result-msg" id="result-msg"></div>
+      <div class="stat-pills">
+        <div class="stat-pill green">✅ <span id="stat-ok">0</span> correctas</div>
+        <div class="stat-pill red">❌ <span id="stat-ko">0</span> falladas</div>
+        <div class="stat-pill">🎯 <span id="stat-pct">0</span>% acierto</div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-action btn-retry" onclick="retryQuiz()">🔄 Repetir quiz</button>
+      <button class="btn-action btn-home" onclick="goHome()">🏠 Elegir curso</button>
+    </div>
+
+    <div class="review-section-title">📋 Revisión de respuestas</div>
+    <div class="review-cards" id="review-cards"></div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ══════════════════════════════════════════════════
+// DATOS DE CURSOS
+// ══════════════════════════════════════════════════
+const courses = [
+  {
+    id: 'infantil',
+    name: 'Infantil',
+    emoji: '🐣',
+    desc: '3 - 5 años',
+    color: '#ffb3c6',
+    badge: '#ffb3c6'
+  },
+  {
+    id: '1primaria',
+    name: '1º Primaria',
+    emoji: '🌱',
+    desc: '6 años',
+    color: '#ffd6a5',
+    badge: '#ffd6a5'
+  },
+  {
+    id: '2primaria',
+    name: '2º Primaria',
+    emoji: '🌼',
+    desc: '7 años',
+    color: '#fdffb6',
+    badge: '#fdffb6'
+  },
+  {
+    id: '3primaria',
+    name: '3º Primaria',
+    emoji: '🦋',
+    desc: '8 años',
+    color: '#caffbf',
+    badge: '#caffbf'
+  },
+  {
+    id: '4primaria',
+    name: '4º Primaria',
+    emoji: '🚀',
+    desc: '9 años',
+    color: '#a0c4ff',
+    badge: '#a0c4ff'
+  },
+  {
+    id: '5primaria',
+    name: '5º Primaria',
+    emoji: '🔭',
+    desc: '10 años',
+    color: '#d4aaff',
+    badge: '#d4aaff'
+  },
+  {
+    id: '6primaria',
+    name: '6º Primaria',
+    emoji: '🎓',
+    desc: '11 - 12 años',
+    color: '#ffadad',
+    badge: '#ffadad'
+  }
+];
+
+// ══════════════════════════════════════════════════
+// PREGUNTAS POR CURSO (20 por cada uno)
+// ══════════════════════════════════════════════════
+const allQuestions = {
+
+  infantil: [
+    { cat:'🎨 Colores', q:'¿De qué color es el sol?', opts:['Azul','Amarillo','Verde'], ans:1 },
+    { cat:'🐾 Animales', q:'¿Qué animal dice "miau"?', opts:['Perro','Vaca','Gato'], ans:2 },
+    { cat:'🔢 Números', q:'¿Cuántas patas tiene un perro?', opts:['2','4','6'], ans:1 },
+    { cat:'🍎 Frutas', q:'¿De qué color es un plátano?', opts:['Rojo','Amarillo','Azul'], ans:1 },
+    { cat:'🐾 Animales', q:'¿Cuántas patas tiene un pájaro?', opts:['4','6','2'], ans:2 },
+    { cat:'🎨 Colores', q:'¿De qué color es la hierba?', opts:['Verde','Rosa','Naranja'], ans:0 },
+    { cat:'🌤️ Naturaleza', q:'¿Qué sale por las noches en el cielo?', opts:['El sol','La luna','Las nubes'], ans:1 },
+    { cat:'🔢 Números', q:'¿Cuántas orejas tienes tú?', opts:['1','2','3'], ans:1 },
+    { cat:'🍎 Frutas', q:'¿Cuál de estas es una fruta?', opts:['Zanahoria','Manzana','Patata'], ans:1 },
+    { cat:'🐾 Animales', q:'¿Dónde viven los peces?', opts:['En el árbol','En el agua','En el cielo'], ans:1 },
+    { cat:'🎨 Colores', q:'¿De qué color es el cielo limpio?', opts:['Rojo','Verde','Azul'], ans:2 },
+    { cat:'🔢 Números', q:'¿Cuántos dedos tiene una mano?', opts:['4','5','6'], ans:1 },
+    { cat:'🌤️ Naturaleza', q:'¿Cuándo sale el sol?', opts:['De noche','De día','Nunca'], ans:1 },
+    { cat:'🐾 Animales', q:'¿Qué animal vive en la granja y da leche?', opts:['León','Vaca','Tiburón'], ans:1 },
+    { cat:'🍎 Frutas', q:'¿De qué color es una naranja?', opts:['Naranja','Morado','Azul'], ans:0 },
+    { cat:'🔢 Números', q:'¿Cuántas ruedas tiene un coche?', opts:['2','3','4'], ans:2 },
+    { cat:'🎨 Colores', q:'¿De qué color es la nieve?', opts:['Negro','Blanco','Marrón'], ans:1 },
+    { cat:'🐾 Animales', q:'¿Qué hace el perro cuando está contento?', opts:['Mueve la cola','Duerme','Llora'], ans:0 },
+    { cat:'🌤️ Naturaleza', q:'¿Qué cae del cielo cuando llueve?', opts:['Arena','Piedras','Agua'], ans:2 },
+    { cat:'🔢 Números', q:'¿Cuántos ojos tienes?', opts:['1','2','3'], ans:1 }
+  ],
+
+  '1primaria': [
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 3 + 4?', opts:['6','7','8'], ans:1 },
+    { cat:'📖 Letras', q:'¿Con qué letra empieza "elefante"?', opts:['A','E','I'], ans:1 },
+    { cat:'🐾 Animales', q:'¿Cómo se llama la cría del perro?', opts:['Gatito','Pollito','Cachorro'], ans:2 },
+    { cat:'🌤️ Naturaleza', q:'¿En qué estación caen las hojas de los árboles?', opts:['Verano','Otoño','Primavera'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 10 - 3?', opts:['6','7','8'], ans:1 },
+    { cat:'📖 Letras', q:'¿Cuántas letras tiene la palabra "CASA"?', opts:['3','4','5'], ans:1 },
+    { cat:'🌍 Mi entorno', q:'¿Cuántos días tiene una semana?', opts:['5','6','7'], ans:2 },
+    { cat:'🔢 Matemáticas', q:'¿Cuál es el número que va después del 9?', opts:['11','10','8'], ans:1 },
+    { cat:'🎨 Colores', q:'Si mezclamos azul y amarillo, ¿qué color obtenemos?', opts:['Rojo','Naranja','Verde'], ans:2 },
+    { cat:'🐾 Animales', q:'¿Qué animal es el más grande del mundo?', opts:['Elefante','Ballena azul','Jirafa'], ans:1 },
+    { cat:'🌤️ Naturaleza', q:'¿Cuántas estaciones tiene el año?', opts:['3','4','5'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 2 × 3?', opts:['5','6','7'], ans:1 },
+    { cat:'📖 Letras', q:'¿Cuál de estas palabras tiene 2 sílabas?', opts:['Perro','Mariposa','Elefante'], ans:0 },
+    { cat:'🌍 Mi entorno', q:'¿Cuántos meses tiene el año?', opts:['10','11','12'], ans:2 },
+    { cat:'🐾 Animales', q:'¿Qué hace la mariposa en las flores?', opts:['Duerme','Bebe néctar','Juega'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 5 + 5?', opts:['9','10','11'], ans:1 },
+    { cat:'🌤️ Naturaleza', q:'¿Dónde sale el sol?', opts:['Por el oeste','Por el norte','Por el este'], ans:2 },
+    { cat:'📖 Letras', q:'¿Cuál es la primera letra del abecedario?', opts:['A','B','C'], ans:0 },
+    { cat:'🌍 Mi entorno', q:'¿Qué usamos para escribir en el colegio?', opts:['Pincel','Lápiz','Tijeras'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 8 - 5?', opts:['2','3','4'], ans:1 }
+  ],
+
+  '2primaria': [
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 15 + 23?', opts:['37','38','39'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es un sustantivo?', opts:['Una acción','El nombre de las cosas','Una descripción'], ans:1 },
+    { cat:'🌍 Conocimiento', q:'¿Cuántos continentes hay en el mundo?', opts:['5','6','7'], ans:1 },
+    { cat:'🔬 Ciencia', q:'¿Qué necesita una planta para vivir?', opts:['Solo agua','Luz, agua y tierra','Solo luz'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 4 × 5?', opts:['18','20','22'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Cuántas vocales hay en español?', opts:['4','5','6'], ans:1 },
+    { cat:'🌍 Conocimiento', q:'¿Cuál es la capital de España?', opts:['Barcelona','Sevilla','Madrid'], ans:2 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 30 ÷ 6?', opts:['4','5','6'], ans:1 },
+    { cat:'🔬 Ciencia', q:'¿Cuántos días tiene un año?', opts:['354','365','400'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué signo va al final de una pregunta?', opts:['Punto','Coma','Interrogación (?)'], ans:2 },
+    { cat:'🌍 Conocimiento', q:'¿En qué océano está España?', opts:['Pacífico','Índico','Atlántico'], ans:2 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 7 × 8?', opts:['54','56','58'], ans:1 },
+    { cat:'🔬 Ciencia', q:'¿Cómo se llama el satélite natural de la Tierra?', opts:['Marte','La Luna','Venus'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Cuál de estas palabras tiene acento?', opts:['Mesa','Árbol','Casa'], ans:1 },
+    { cat:'🌍 Conocimiento', q:'¿Qué color tiene la bandera de España?', opts:['Rojo y amarillo','Azul y blanco','Verde y blanco'], ans:0 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 100 - 37?', opts:['63','64','73'], ans:0 },
+    { cat:'🔬 Ciencia', q:'¿Qué estado tiene el agua cuando está muy fría?', opts:['Vapor','Líquido','Sólido (hielo)'], ans:2 },
+    { cat:'📖 Lengua', q:'¿Qué es un verbo?', opts:['Una acción o estado','El nombre de algo','Una descripción'], ans:0 },
+    { cat:'🌍 Conocimiento', q:'¿Cuál es el animal nacional de España?', opts:['El toro','El águila','El lobo'], ans:0 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 9 × 9?', opts:['72','81','90'], ans:1 }
+  ],
+
+  '3primaria': [
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 345 + 278?', opts:['613','623','633'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es un adjetivo?', opts:['Una acción','Una palabra que describe al sustantivo','Un nombre'], ans:1 },
+    { cat:'🌍 Geografía', q:'¿Cuántos países tiene la Unión Europea aproximadamente?', opts:['17','27','37'], ans:1 },
+    { cat:'🔬 Ciencias', q:'¿Cuántos huesos tiene el cuerpo humano?', opts:['196','206','216'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 12 × 12?', opts:['132','144','156'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Cómo se llaman las palabras que suenan igual pero significan cosas distintas?', opts:['Sinónimas','Antónimas','Homófonas'], ans:2 },
+    { cat:'🌍 Geografía', q:'¿Cuál es el río más largo de España?', opts:['Ebro','Tajo','Guadalquivir'], ans:1 },
+    { cat:'🔬 Ciencias', q:'¿Qué órgano bombea la sangre en el cuerpo?', opts:['El pulmón','El corazón','El hígado'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuántos grados tiene un ángulo recto?', opts:['45°','90°','180°'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Quién escribió "El Quijote"?', opts:['Lope de Vega','Cervantes','Góngora'], ans:1 },
+    { cat:'🌍 Geografía', q:'¿Cuál es la montaña más alta de España?', opts:['El Teide','Mulhacén','Picos de Europa'], ans:0 },
+    { cat:'🔬 Ciencias', q:'¿Cuántas fases tiene la Luna?', opts:['2','4','6'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuántos centímetros tiene un metro?', opts:['10','100','1000'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué tipo de texto cuenta una historia inventada?', opts:['Noticia','Cuento','Receta'], ans:1 },
+    { cat:'🌍 Geografía', q:'¿Con qué país hace frontera España al norte?', opts:['Portugal','Italia','Francia'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Cuál es el planeta más cercano al Sol?', opts:['Venus','Mercurio','Marte'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es la mitad de 150?', opts:['65','75','85'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Cuántos tipos de texto narrativo conoces principalmente?', opts:['Cuento y novela','Solo el cuento','Solo la novela'], ans:0 },
+    { cat:'🌍 Geografía', q:'¿Qué comunidad autónoma es la más grande de España?', opts:['Madrid','Andalucía','Castilla y León'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Cómo se llama el proceso por el que las plantas fabrican alimento?', opts:['Respiración','Fotosíntesis','Digestión'], ans:1 }
+  ],
+
+  '4primaria': [
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 1.250 × 4?', opts:['4.900','5.000','5.100'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es una oración compuesta?', opts:['Una sola oración simple','Dos o más oraciones unidas','Una oración sin verbo'], ans:1 },
+    { cat:'🌍 Historia', q:'¿En qué año llegó Cristóbal Colón a América?', opts:['1492','1482','1502'], ans:0 },
+    { cat:'🔬 Ciencias', q:'¿Qué capa de la Tierra es la más externa?', opts:['Manto','Núcleo','Corteza'], ans:2 },
+    { cat:'🔢 Matemáticas', q:'¿Cuál es el resultado de 3² + 4²?', opts:['24','25','26'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué figura literaria repite sonidos al inicio de palabras?', opts:['Metáfora','Aliteración','Símil'], ans:1 },
+    { cat:'🌍 Historia', q:'¿Qué civilización construyó las pirámides de Egipto?', opts:['Griega','Romana','Egipcia'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Qué tipo de energía produce el Sol?', opts:['Eólica','Solar y lumínica','Hidráulica'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuántos lados tiene un hexágono?', opts:['5','6','7'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Cómo se llama el narrador que cuenta la historia desde dentro?', opts:['Narrador omnisciente','Narrador en 1ª persona','Narrador externo'], ans:1 },
+    { cat:'🌍 Historia', q:'¿Quiénes fueron los primeros habitantes de la Península Ibérica?', opts:['Romanos','Íberos y celtas','Árabes'], ans:1 },
+    { cat:'🔬 Ciencias', q:'¿Cuántos litros de sangre tiene aproximadamente el cuerpo humano?', opts:['3 L','5 L','8 L'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es el 25% de 200?', opts:['40','50','60'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué son los sinónimos?', opts:['Palabras de significado opuesto','Palabras de significado parecido','Palabras que suenan igual'], ans:1 },
+    { cat:'🌍 Historia', q:'¿Qué pueblo conquistó Hispania tras los romanos?', opts:['Los visigodos','Los griegos','Los fenicios'], ans:0 },
+    { cat:'🔬 Ciencias', q:'¿Cuál es la unidad básica de la vida?', opts:['El tejido','La célula','El órgano'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuántos milímetros tiene un centímetro?', opts:['5','10','100'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué tipo de texto da instrucciones paso a paso?', opts:['Cuento','Texto instructivo','Noticia'], ans:1 },
+    { cat:'🌍 Historia', q:'¿Cuánto duró la reconquista de la Península Ibérica?', opts:['100 años','500 años','800 años'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Cuál es el gas más abundante en la atmósfera?', opts:['Oxígeno','Nitrógeno','Dióxido de carbono'], ans:1 }
+  ],
+
+  '5primaria': [
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 2³ × 5?', opts:['30','40','50'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es el sujeto de una oración?', opts:['El que realiza la acción','La acción en sí','El complemento'], ans:0 },
+    { cat:'🌍 Historia', q:'¿Cuándo comenzó la Revolución Francesa?', opts:['1789','1776','1804'], ans:0 },
+    { cat:'🔬 Ciencias', q:'¿Cuántos planetas hay en el sistema solar?', opts:['7','8','9'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'Si un triángulo tiene ángulos de 60° y 80°, ¿cuánto mide el tercero?', opts:['30°','40°','50°'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es un texto argumentativo?', opts:['El que narra hechos','El que da razones para convencer','El que describe objetos'], ans:1 },
+    { cat:'🌍 Geografía', q:'¿Cuál es el océano más grande del mundo?', opts:['Atlántico','Índico','Pacífico'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Qué nombre recibe el cambio de estado de sólido a líquido?', opts:['Evaporación','Fusión','Condensación'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es el mínimo común múltiplo de 4 y 6?', opts:['10','12','16'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Cómo se llama la rima donde los últimos sonidos coinciden desde la última vocal?', opts:['Rima asonante','Rima consonante','Verso libre'], ans:1 },
+    { cat:'🌍 Historia', q:'¿Quién fue el primer hombre en pisar la Luna?', opts:['Yuri Gagarin','Neil Armstrong','Buzz Aldrin'], ans:1 },
+    { cat:'🔬 Ciencias', q:'¿Qué elemento es imprescindible para la combustión?', opts:['Nitrógeno','Hidrógeno','Oxígeno'], ans:2 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es √144?', opts:['11','12','13'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué figura literaria compara dos cosas usando "como" o "parece"?', opts:['Metáfora','Símil','Hipérbole'], ans:1 },
+    { cat:'🌍 Geografía', q:'¿Cuál es el país más poblado del mundo?', opts:['India','China','EE.UU.'], ans:0 },
+    { cat:'🔬 Ciencias', q:'¿Cuántos cromosomas tiene una célula humana?', opts:['23','46','48'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 1/4 + 1/2?', opts:['1/6','3/4','2/3'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué tipo de narrador lo sabe todo sobre la historia?', opts:['Testigo','Omnisciente','Protagonista'], ans:1 },
+    { cat:'🌍 Historia', q:'¿En qué año terminó la Segunda Guerra Mundial?', opts:['1943','1945','1947'], ans:1 },
+    { cat:'🔬 Ciencias', q:'¿Cómo se llama la capa de gas que protege la Tierra?', opts:['Ionosfera','Atmósfera','Estratosfera'], ans:1 }
+  ],
+
+  '6primaria': [
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es el 15% de 340?', opts:['47','51','55'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es la perífrasis verbal?', opts:['Un verbo compuesto de dos formas verbales','Una forma verbal simple','Un sustantivo verbal'], ans:0 },
+    { cat:'🌍 Historia', q:'¿En qué año se proclamó la Constitución española actual?', opts:['1975','1978','1982'], ans:1 },
+    { cat:'🔬 Ciencias', q:'¿Cuál es la velocidad de la luz en el vacío?', opts:['150.000 km/s','300.000 km/s','450.000 km/s'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es el área de un rectángulo de 8 cm × 5 cm?', opts:['26 cm²','40 cm²','48 cm²'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es la voz pasiva?', opts:['El sujeto recibe la acción','El sujeto realiza la acción','No existe en español'], ans:0 },
+    { cat:'🌍 Geografía', q:'¿Cuál es el país más extenso del mundo?', opts:['Canadá','China','Rusia'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Qué tipo de energía produce el viento?', opts:['Solar','Eólica','Geotérmica'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto es 2,5 × 4,8?', opts:['11','12','13'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué es el campo semántico?', opts:['Un conjunto de palabras relacionadas temáticamente','Una familia de palabras con la misma raíz','Una categoría gramatical'], ans:0 },
+    { cat:'🌍 Historia', q:'¿Quién fue el rey que expulsó a los judíos de España en 1492?', opts:['Carlos I','Felipe II','Fernando el Católico'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Cuántas capas tiene la Tierra?', opts:['2','3','4'], ans:1 },
+    { cat:'🔢 Matemáticas', q:'Si viajo a 80 km/h durante 2,5 horas, ¿cuántos km recorro?', opts:['180 km','200 km','220 km'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Qué tipo de texto presenta información objetiva de un hecho real?', opts:['Texto literario','Texto periodístico/informativo','Texto poético'], ans:1 },
+    { cat:'🌍 Geografía', q:'¿Cuál es la capital de Brasil?', opts:['São Paulo','Río de Janeiro','Brasilia'], ans:2 },
+    { cat:'🔬 Ciencias', q:'¿Qué partícula tiene carga negativa en un átomo?', opts:['Protón','Neutrón','Electrón'], ans:2 },
+    { cat:'🔢 Matemáticas', q:'¿Cuánto mide el perímetro de un hexágono regular con lado 6 cm?', opts:['30 cm','36 cm','42 cm'], ans:1 },
+    { cat:'📖 Lengua', q:'¿Cómo se llama el conjunto de palabras de una misma familia derivadas de una raíz?', opts:['Campo semántico','Familia léxica','Sinónimos'], ans:1 },
+    { cat:'🌍 Historia', q:'¿En qué año cayó el Muro de Berlín?', opts:['1987','1989','1991'], ans:1 },
+    { cat:'🔬 Ciencias', q:'¿Cuántas galaxias forma aproximadamente el Universo observable?', opts:['Miles','Millones','Billones'], ans:2 }
+  ]
+};
+
+// ══════════════════════════════════════════════════
+// ESTADO
+// ══════════════════════════════════════════════════
+let activeCourse = null;
+let currentQ = 0;
+let score = 0;
+let userAnswers = [];
+const letters = ['A', 'B', 'C'];
+
+// ══════════════════════════════════════════════════
+// INICIALIZACIÓN
+// ══════════════════════════════════════════════════
+function init() {
+  buildStars();
+  buildCourseCards();
+}
+
+function buildStars() {
+  const wrap = document.getElementById('stars-bg');
+  const starsData = ['✦','✧','⭐','★','✩'];
+  for(let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.className = 'star-dec';
+    s.textContent = starsData[Math.floor(Math.random() * starsData.length)];
+    s.style.left = (Math.random() * 95) + '%';
+    s.style.top  = (Math.random() * 95) + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    wrap.appendChild(s);
+  }
+}
+
+function buildCourseCards() {
+  const grid = document.getElementById('courses-grid');
+  grid.innerHTML = '';
+  courses.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'course-card';
+    card.style.setProperty('--card-color', c.color);
+    card.innerHTML = `
+      <span class="course-emoji">${c.emoji}</span>
+      <div class="course-name">${c.name}</div>
+      <div class="course-desc">${c.desc}</div>
+    `;
+    card.onclick = () => startCourse(c);
+    grid.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════════════
+// FLUJO DE JUEGO
+// ══════════════════════════════════════════════════
+function startCourse(course) {
+  activeCourse = course;
+  currentQ = 0; score = 0; userAnswers = [];
+
+  // Actualizar badge color
+  document.getElementById('quiz-badge').textContent = course.emoji + ' ' + course.name;
+  document.getElementById('quiz-badge').style.background = course.color;
+  document.documentElement.style.setProperty('--badge-color', course.color);
+
+  show('screen-quiz');
+  renderQ();
+}
+
+function renderQ() {
+  const qs = allQuestions[activeCourse.id];
+  const q  = qs[currentQ];
+
+  document.getElementById('q-current').textContent = currentQ + 1;
+  document.getElementById('q-num-badge').textContent = 'Pregunta ' + (currentQ + 1);
+  document.getElementById('q-num-badge').style.background = activeCourse.color;
+  document.getElementById('q-cat').textContent = q.cat;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('progress-fill').style.width = ((currentQ / 20) * 100) + '%';
+  document.getElementById('live-score').textContent = score;
+
+  const fb = document.getElementById('feedback-bubble');
+  fb.className = 'feedback-bubble';
+  fb.textContent = '';
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => pickAnswer(i);
+    list.appendChild(btn);
+  });
+}
+
+const funCorrect = ['¡Genial! 🎉','¡Correcto! ⭐','¡Muy bien! 🌟','¡Bravo! 🏆','¡Excelente! 🎊'];
+const funWrong   = ['¡Casi! Sigue intentando 💪','¡Uy! Pero así se aprende 📚','¡Tú puedes! 🌈','No pasa nada, ¡vamos! 😊'];
+
+function pickAnswer(idx) {
+  const qs = allQuestions[activeCourse.id];
+  const q  = qs[currentQ];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.disabled = true);
+
+  userAnswers.push(idx);
+
+  const fb = document.getElementById('feedback-bubble');
+
+  if (idx === q.ans) {
+    score++;
+    btns[idx].classList.add('correct');
+    document.getElementById('live-score').textContent = score;
+    fb.textContent = funCorrect[Math.floor(Math.random() * funCorrect.length)];
+    fb.className = 'feedback-bubble ok show';
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.textContent = funWrong[Math.floor(Math.random() * funWrong.length)] + ' (Respuesta: ' + q.opts[q.ans] + ')';
+    fb.className = 'feedback-bubble ko show';
+  }
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < 20) renderQ();
+    else showResults();
+  }, 1600);
+}
+
+// ══════════════════════════════════════════════════
+// RESULTADOS
+// ══════════════════════════════════════════════════
+function showResults() {
+  show('screen-result');
+
+  document.getElementById('result-score').textContent = score;
+  document.getElementById('stat-ok').textContent = score;
+  document.getElementById('stat-ko').textContent = 20 - score;
+  document.getElementById('stat-pct').textContent = Math.round((score / 20) * 100);
+
+  const pct = score / 20;
+  let trophy, msg, stars;
+
+  if (pct === 1)        { trophy='🏆'; msg='¡ERES UN GENIO! ¡PERFECTO!'; stars=5; }
+  else if (pct >= 0.85) { trophy='🥇'; msg='¡SUPERSTAR! ¡INCREÍBLE!';    stars=5; }
+  else if (pct >= 0.70) { trophy='🥈'; msg='¡MUY BIEN HECHO! ';          stars=4; }
+  else if (pct >= 0.55) { trophy='🥉'; msg='¡BUEN TRABAJO! ¡SIGUE ASÍ!'; stars=3; }
+  else if (pct >= 0.40) { trophy='📚'; msg='¡A ESTUDIAR UN POCO MÁS!';   stars=2; }
+  else                   { trophy='💪'; msg='¡NO TE RINDAS! ¡PUEDES!';    stars=1; }
+
+  document.getElementById('trophy-icon').textContent = trophy;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('stars-row').innerHTML = '⭐'.repeat(stars) + (pct >= 0.85 ? '' : '');
+
+  // Confetti si >70%
+  if (pct >= 0.7) launchConfetti();
+
+  // Revisión
+  const qs = allQuestions[activeCourse.id];
+  const reviewEl = document.getElementById('review-cards');
+  reviewEl.innerHTML = '';
+  qs.forEach((q, i) => {
+    const ok = userAnswers[i] === q.ans;
+    const card = document.createElement('div');
+    card.className = `review-card ${ok ? 'ok' : 'ko'}`;
+    const yourAns = q.opts[userAnswers[i]] || '—';
+    card.innerHTML = `
+      <div class="review-num">${i + 1}</div>
+      <div class="review-body">
+        <div class="review-q-text">${q.q}</div>
+        <div class="review-your">Tu respuesta: <span style="color:${ok ? '#1a7a3a' : '#9a2020'}">${yourAns}</span></div>
+        ${!ok ? `<div class="review-correct">✓ Correcta: ${q.opts[q.ans]}</div>` : ''}
+      </div>
+      <div class="review-icon">${ok ? '✅' : '❌'}</div>
+    `;
+    reviewEl.appendChild(card);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════
+// CONFETTI
+// ══════════════════════════════════════════════════
+function launchConfetti() {
+  const wrap = document.getElementById('confetti-wrap');
+  wrap.innerHTML = '';
+  const colors = ['#ffb3c6','#ffd6a5','#fdffb6','#caffbf','#a0c4ff','#d4aaff','#ffadad','#b9fbc0'];
+  for(let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.width  = (8 + Math.random() * 8) + 'px';
+    p.style.height = (8 + Math.random() * 8) + 'px';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    p.style.animationDuration = (2 + Math.random() * 3) + 's';
+    p.style.animationDelay = (Math.random() * 1.5) + 's';
+    wrap.appendChild(p);
+  }
+  setTimeout(() => wrap.innerHTML = '', 5000);
+}
+
+// ══════════════════════════════════════════════════
+// NAVEGACIÓN
+// ══════════════════════════════════════════════════
+function goHome() {
+  show('screen-home');
+  activeCourse = null;
+}
+
+function retryQuiz() {
+  if (activeCourse) startCourse(activeCourse);
+}
+
+function show(id) {
+  ['screen-home','screen-quiz','screen-result'].forEach(s => {
+    document.getElementById(s).style.display = s === id ? 'block' : 'none';
+  });
+}
+
+init();
+</script>
+</body>
+</html>
